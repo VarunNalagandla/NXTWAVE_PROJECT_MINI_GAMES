@@ -171,9 +171,15 @@ class EmojiGame extends Component {
         onRequestClose={this.toggleRulesPopup}
         className="emo-popup-content"
         overlayClassName="emo-popup-overlay"
+        contentLabel="Rules Modal"
+        aria={{
+          labelledby: 'rules-heading',
+        }}
       >
         <div className="emo-modal-header">
-          <h2 className="emo-popup-heading">Rules</h2>
+          <h2 id="rules-heading" className="emo-popup-heading">
+            Rules
+          </h2>
           <button
             type="button"
             onClick={this.toggleRulesPopup}
@@ -181,7 +187,7 @@ class EmojiGame extends Component {
             data-testid="close"
             aria-label="Close"
           >
-            <CgClose size={20} />
+            <CgClose size={24} />
           </button>
         </div>
         <ul className="emo-modal-list">
@@ -224,8 +230,8 @@ class EmojiGame extends Component {
   }
 
   render() {
-    const {clickedEmojisList, showRulesPopup} = this.state
-    const {isGameInProgress, topScore} = this.state
+    const {clickedEmojisList, isGameInProgress, topScore} = this.state
+
     return (
       <div className="emo-app-container">
         <NavBar
@@ -252,7 +258,7 @@ class EmojiGame extends Component {
           </div>
           {isGameInProgress ? this.renderEmojisList() : this.renderScoreCard()}
         </div>
-        {showRulesPopup ? this.renderRulesPopup() : null}
+        {this.renderRulesPopup()}
       </div>
     )
   }
